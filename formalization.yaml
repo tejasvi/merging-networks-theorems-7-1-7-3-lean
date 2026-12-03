@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lead-pattern potentials and exact values of merging networks: Theorem 7.1 (network size) and Theorem 7.3"
+  description: >-
+    A Lean 4 proof, using only Lean's core library, of two results of the formalized paper on
+    M(a, b), the least number of comparators in a network that merges a sorted list of a elements
+    with a sorted list of b elements, and of two supporting results. For every n, every standard network that merges 2 and n elements has at least
+    ⌈3n/2⌉ comparators (Theorem 7.1 of the formalized paper, the lower bound of the theorem's part
+    on network size; the paper presents the theorem's proof as a new proof of the theorem of Yao
+    and Yao), and M(2, n) = ⌈3n/2⌉ for general networks, through the reduction of the paper's
+    Section 9. For m ≥ 1 and every n, every standard network that merges m and n elements has at
+    least c_m (n − m + 2) − m comparators, where c_1 = 1 and c_m = (c_⌈m/2⌉ + c_⌊m/2⌋)/2 + 1/2
+    for m ≥ 2 (Theorem 7.3). Also compared: some standard network merges a and b elements with
+    C(a, b) comparators, Batcher's count; and standard and general merging networks have the same
+    least size. The proofs use only Lean's three standard axioms.
+  authors:
+    - "Tejasvi Singh Tomar"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tejasvi Singh Tomar"
+
+classification:
+  arxiv: [cs.DS, cs.DM, math.CO]
+  msc2020: [68P10, 68Q06, 68V20]
+
+sources:
+  - title: "Lead-pattern potentials and exact values of merging networks"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.23756850"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.23756850"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The paper and this formalization have the same author. The DOI is that of version 5 of
+      the paper, the version whose numbering is used here; the concept DOI of all versions is
+      10.5281/zenodo.23719452. The paper is a preprint and has not been peer reviewed. Its
+      Section 9 describes the Lean development; this repository contains Theorem 7.1, as far as
+      it concerns the size of merging networks, and Theorem 7.3, with Batcher's upper bound and
+      the equality of the least sizes of standard and general networks.
+  - title: "Lower bounds on merging networks"
+    authors:
+      - "Andrew C. Yao"
+      - "F. Frances Yao"
+    id: "doi:10.1145/321958.321976"
+    type: paper
+    location: "J. Assoc. Comput. Mach. 23 (1976), no. 3, 566–571"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proves M(2, n) = ⌈3n/2⌉; Theorem 7.1 proves it again with a lead-pattern potential.
+  - title: "Lower bounds for merging networks"
+    authors:
+      - "Shigeki Iwata"
+    id: "doi:10.1006/inco.2001.2934"
+    type: paper
+    location: "Inform. and Comput. 168 (2001), no. 2, 187–195"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The limit of M(m, n)/n as n → ∞; by the formalized paper, Theorem 7.3 with Batcher's
+      networks gives this limit, c_m. The limit is not formalized here.
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.23822163"
+    relationship: other
+    note: >-
+      Version 6 of the Lean record of the paper, with the same Lean sources as version 5
+      (10.5281/zenodo.23756852), the version cited by the paper. This repository contains the
+      import closure of the compared theorems: 15 modules of the record, ported to Lean's module
+      system, and a new module for M2_value (README, Provenance). Of the record's other results,
+      only lemmas of the imported modules are part of this repository; the others are not part of
+      it, among them the results with compiled checks (native_decide) and the kernel-checked
+      Theorem 7.2 and Remark 7.9.
+
+status:
+  scope: >-
+    Formalized and compared: Theorem 7.1, its part on network size (LTP.Closed.M2.M2_lower, the
+    lower bound, and LTP.Closed.M2_value, the value for general networks through the reduction of
+    Section 9); Theorem 7.3
+    (LTP.Closed.Slope.slope_lower), with the recursion of its coefficient
+    (LTP.Closed.Slope.c_one, LTP.Closed.Slope.c_rec); Batcher's upper bound (LTP.Closed.upper);
+    and the equality of the least sizes of standard and general merging networks
+    (LTP.minMerge_iff_gen). Not formalized here: the statements of Theorem 7.1 about the values
+    LTP_disj and LTP of the linear programs. Not compared here (and not stated, apart from
+    auxiliary lemmas of the imported modules, among them those below and closed forms of C(m, n)
+    in LTP/Closed/BatcherC.lean): the other results of the paper, among them Theorem 7.2 and
+    Remark 7.9. Versions of Lemmas 3.3 and 3.6 and of the inequality in the
+    proof of Theorem 3.2 are proved as auxiliary lemmas (in LTP/Disjoint.lean,
+    LTP/Closed/Typed.lean, LTP/Closed/Phi.lean and LTP/Potential.lean). Each sorry count below counts
+    proofs outside Challenge.lean; Challenge.lean states the seven compared theorems with sorry
+    by design.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "LTP.Closed.M2.M2_lower"
+      file: "LTP/Closed/M2.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Closed.M2_value"
+      file: "LTP/Closed/M2Value.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Closed.Slope.slope_lower"
+      file: "LTP/Closed/Slope.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Closed.Slope.c_one"
+      file: "LTP/Closed/Slope.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Closed.Slope.c_rec"
+      file: "LTP/Closed/Slope.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.Closed.upper"
+      file: "LTP/Closed/BatcherC.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "LTP.minMerge_iff_gen"
+      file: "LTP/General.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Generative AI tools (publicly available models) were used to write this Lean
+        formalization.
+
+fidelity:
+  divergences: >-
+    Networks are lists of standard comparators (lo, hi) with lo < hi < a + b, applied, in order,
+    to vectors of natural numbers. The predicate Merges a b N says that N sorts every input whose first a
+    entries and whose next b entries are each nondecreasing; MinMerge a b s and MinMergeGen a b s
+    say that s is the least size of a standard merging network and of a general merging network,
+    respectively (in a general one a comparator may put the minimum on either line, and the
+    inputs and outputs may be placed on the lines in any order). The ceiling ⌈3n/2⌉ is
+    (3n + 1)/2 in natural-number division. The coefficient c m of Theorem 7.3 is defined as
+    V(1, …, 1)/2^(dep m), where V is defined on lists of natural numbers and is, on a 0-1 vector
+    of length l, the halving potential times 2^(dep l); c_one and c_rec show that c m satisfies
+    the paper's recursion. The bound of Theorem 7.3 is stated in rational numbers, for m ≥ 1 and every n (the
+    paper assumes m, n ≥ 1). LTP.Closed.C a b is Batcher's comparator count, computed by the
+    recursion batcherC with fuel a + b, and LTP.Closed.upper states that some standard network with
+    C(a, b) comparators merges a and b elements.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The proofs are checked by Lean's kernel. The only sorry terms are the proofs of the seven
+    theorems in Challenge.lean, and no Lean file of the repository declares an axiom or uses
+    native_decide or implemented_by outside comments and strings; Axioms.lean reports propext,
+    Classical.choice and Quot.sound for each of the seven theorems. On 16 CPUs, lake comparator
+    with comparator.json accepted the solution (nanoda and Lean's kernel; 30 s), and with
+    con-ron (2 workers, as in Palomar's pipeline) as the external kernel, lake comparator accepted the solution too
+    (52 s). Three negative controls were rejected (README, Negative controls).
+
+alignment:
+  statements:
+    - source: "Theorem 7.1, its part on network size, the lower bound: every standard network that merges 2 and n elements has at least ⌈3n/2⌉ comparators"
+      lean: "LTP.Closed.M2.M2_lower"
+      module: "LTP.Closed.M2"
+      status: proved
+    - source: "Theorem 7.1, its part on network size, M(2, n) = ⌈3n/2⌉, for general merging networks through the reduction of Section 9"
+      lean: "LTP.Closed.M2_value"
+      module: "LTP.Closed.M2Value"
+      status: proved
+    - source: "Theorem 7.3: M(m, n) ≥ c_m (n − m + 2) − m for m ≥ 1 and every n, standard networks (the paper assumes m, n ≥ 1)"
+      lean: "LTP.Closed.Slope.slope_lower"
+      module: "LTP.Closed.Slope"
+      status: proved
+    - source: "Theorem 7.3: c_1 = 1"
+      lean: "LTP.Closed.Slope.c_one"
+      module: "LTP.Closed.Slope"
+      status: proved
+    - source: "Theorem 7.3: c_m = (c_⌈m/2⌉ + c_⌊m/2⌋)/2 + 1/2 for m ≥ 2"
+      lean: "LTP.Closed.Slope.c_rec"
+      module: "LTP.Closed.Slope"
+      status: proved
+    - source: "Section 9: some standard network merges a and b elements with C(a, b) comparators (the proof uses Batcher's odd-even merge)"
+      lean: "LTP.Closed.upper"
+      module: "LTP.Closed.BatcherC"
+      status: proved
+    - source: "Section 9: general and standard merging networks have the same least size"
+      lean: "LTP.minMerge_iff_gen"
+      module: "LTP.General"
+      status: proved

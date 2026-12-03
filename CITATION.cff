@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the paper."
+title: "Lead-pattern potentials and exact values of merging networks: Theorem 7.1 (network size) and Theorem 7.3, in Lean"
+authors:
+  - family-names: Tomar
+    given-names: Tejasvi Singh
+    orcid: "https://orcid.org/0000-0003-4668-3639"
+license: Apache-2.0
+repository-code: "https://github.com/tejasvi/merging-networks-theorems-7-1-7-3-lean"
+preferred-citation:
+  type: article
+  title: "Lead-pattern potentials and exact values of merging networks"
+  authors:
+    - family-names: Tomar
+      given-names: Tejasvi Singh
+      orcid: "https://orcid.org/0000-0003-4668-3639"
+  doi: 10.5281/zenodo.23719452
+  year: 2026
+  publisher:
+    name: Zenodo

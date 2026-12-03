@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LTP.minMerge_iff_gen",
+    "LTP.Closed.upper",
+    "LTP.Closed.M2_value",
+    "LTP.Closed.M2.M2_lower",
+    "LTP.Closed.Slope.c_one",
+    "LTP.Closed.Slope.c_rec",
+    "LTP.Closed.Slope.slope_lower"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
